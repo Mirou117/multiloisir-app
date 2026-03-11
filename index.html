@@ -25,8 +25,8 @@
         </a>
       </div>
       <div class="top-bar__right">
-        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.facebook.com/EcotonePabos?locale=fr_CA" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/multiloisirsecotonepabos/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
       </div>
     </div>
   </div>
@@ -35,7 +35,7 @@
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="/" class="header__logo">
-        <span class="logo__multi">Multi</span><span class="logo__loisirs">Loisirs</span>
+        <img src="logo/Logo-multi.png" alt="Multi Loisirs" class="logo__img logo__img--multi">
       </a>
 
       <nav class="header__nav" id="mainNav">
@@ -47,14 +47,9 @@
       </nav>
 
       <div class="header__actions">
-        <div class="header__search">
-          <input type="text" placeholder="Trouver un produit..." id="searchInput">
-          <button class="search__btn" aria-label="Rechercher"><i class="fas fa-search"></i></button>
-        </div>
-        <button class="header__cart" aria-label="Panier">
-          <i class="fas fa-shopping-bag"></i>
-          <span class="cart__count">0</span>
-        </button>
+        <a href="https://www.zone-ecotone.com" target="_blank" rel="noopener" class="header__logo">
+          <img src="logo/Ecotone.png" alt="Écotone" class="logo__img logo__img--ecotone">
+        </a>
         <button class="header__burger" id="burgerBtn" aria-label="Menu">
           <span></span><span></span><span></span>
         </button>
@@ -64,6 +59,9 @@
 
   <!-- ========== HERO ========== -->
   <section class="hero" id="accueil">
+    <div class="hero__bg-img">
+      <img src="img/9f3b06d3-9b9d-4b85-8c95-74995d167436.jpg" alt="" aria-hidden="true" loading="eager">
+    </div>
     <div class="hero__overlay"></div>
     <div class="hero__particles" id="particles"></div>
     <div class="container hero__content">
@@ -74,8 +72,7 @@
       </h1>
       <p class="hero__subtitle">Un grand choix de marchandises de qualité, à prix compétitifs.<br>Vêtements de travail et équipements pour tous vos loisirs.</p>
       <div class="hero__cta">
-        <a href="#categories" class="btn btn--primary">Découvrir nos produits</a>
-        <a href="#contact" class="btn btn--outline">Nous joindre</a>
+        <a href="#contact" class="btn btn--primary">Nous joindre</a>
       </div>
       <div class="hero__scroll">
         <span>Défiler</span>
@@ -94,9 +91,25 @@
       </div>
 
       <div class="categories__grid">
+        <a href="#" class="category-card category-card--featured">
+          <div class="category-card__img">
+            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80" alt="Vêtements de travail" loading="lazy">
+          </div>
+          <div class="category-card__overlay"></div>
+          <div class="category-card__content">
+            <div class="category-card__featured-badge">
+              <i class="fas fa-hard-hat"></i> En vedette
+            </div>
+            <span class="category-card__icon"><i class="fas fa-hard-hat"></i></span>
+            <h3>Vêtements de travail</h3>
+            <p>Royer · Big Bill · Helly Hansen — robustes et confortables pour tous les métiers</p>
+            <span class="category-card__arrow"><i class="fas fa-arrow-right"></i></span>
+          </div>
+        </a>
+
         <a href="#" class="category-card category-card--large">
           <div class="category-card__img">
-            <img src="https://images.unsplash.com/photo-1615587382837-187ee53f1744?w=800&q=80" alt="Chasse" loading="lazy">
+            <img src="img/36bc0dc1-e944-4157-8ec9-09b413f9e617.jpg" alt="Chasse" loading="lazy">
           </div>
           <div class="category-card__overlay"></div>
           <div class="category-card__content">
@@ -109,7 +122,7 @@
 
         <a href="#" class="category-card category-card--large">
           <div class="category-card__img">
-            <img src="https://images.unsplash.com/photo-1504309092620-4d0ec726efa4?w=800&q=80" alt="Pêche" loading="lazy">
+            <img src="img/b410390f-0e6a-4f7c-bf29-b49ec1ccbf11.jpg" alt="Pêche" loading="lazy">
           </div>
           <div class="category-card__overlay"></div>
           <div class="category-card__content">
@@ -122,33 +135,20 @@
 
         <a href="#" class="category-card">
           <div class="category-card__img">
-            <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=800&q=80" alt="Plein Air" loading="lazy">
+            <img src="img/b0819418-c4ec-48d6-89d9-343575d1a3e2.jpg" alt="Plein Air" loading="lazy">
           </div>
           <div class="category-card__overlay"></div>
           <div class="category-card__content">
             <span class="category-card__icon"><i class="fas fa-mountain"></i></span>
             <h3>Plein Air</h3>
-            <p>Camping et randonnée</p>
+            <p>Camping, randonnée et plein air hivernal</p>
             <span class="category-card__arrow"><i class="fas fa-arrow-right"></i></span>
           </div>
         </a>
 
         <a href="#" class="category-card">
           <div class="category-card__img">
-            <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Vêtements de travail" loading="lazy">
-          </div>
-          <div class="category-card__overlay"></div>
-          <div class="category-card__content">
-            <span class="category-card__icon"><i class="fas fa-hard-hat"></i></span>
-            <h3>Vêtements de travail</h3>
-            <p>Robustes et confortables</p>
-            <span class="category-card__arrow"><i class="fas fa-arrow-right"></i></span>
-          </div>
-        </a>
-
-        <a href="#" class="category-card">
-          <div class="category-card__img">
-            <img src="https://images.unsplash.com/photo-1609710228159-0fa9bd7c0827?w=800&q=80" alt="Permis" loading="lazy">
+            <img src="img/9e88b51a-b616-4e26-909e-600157d00879.jpg" alt="Permis" loading="lazy">
           </div>
           <div class="category-card__overlay"></div>
           <div class="category-card__content">
@@ -162,49 +162,22 @@
     </div>
   </section>
 
-  <!-- ========== ECOTONE PROMO BANNER ========== -->
-  <section class="ecotone">
-    <div class="ecotone__bg"></div>
-    <div class="container ecotone__inner">
-      <div class="ecotone__logo-showcase">
-        <div class="ecotone__logo-glow"></div>
-        <div class="ecotone__logo-ring">
-          <div class="ecotone__logo-box">
-            <span class="ecotone__logo-text">
-              <span class="ecotone__logo-eco">éco</span><span class="ecotone__logo-tone">tone</span>
-            </span>
-            <span class="ecotone__logo-tagline">Plein air & chasse</span>
-          </div>
-        </div>
-        <div class="ecotone__floating-icons">
-          <span class="ecotone__float-icon ecotone__float-icon--1"><i class="fas fa-crosshairs"></i></span>
-          <span class="ecotone__float-icon ecotone__float-icon--2"><i class="fas fa-fish"></i></span>
-          <span class="ecotone__float-icon ecotone__float-icon--3"><i class="fas fa-mountain"></i></span>
-          <span class="ecotone__float-icon ecotone__float-icon--4"><i class="fas fa-tree"></i></span>
-        </div>
-      </div>
 
-      <div class="ecotone__content">
-        <span class="ecotone__badge">Partenaire officiel</span>
-        <h2 class="ecotone__title">Circulaire <span>Écotone</span></h2>
-        <p class="ecotone__text">Découvrez nos promotions exclusives et nos offres spéciales de la saison. Profitez des meilleurs prix sur vos équipements de chasse, pêche et plein air.</p>
-        <div class="ecotone__perks">
-          <div class="ecotone__perk">
-            <i class="fas fa-percent"></i>
-            <span>Rabais exclusifs</span>
-          </div>
-          <div class="ecotone__perk">
-            <i class="fas fa-truck"></i>
-            <span>En magasin</span>
-          </div>
-          <div class="ecotone__perk">
-            <i class="fas fa-calendar-alt"></i>
-            <span>Offres saisonnières</span>
-          </div>
-        </div>
-        <a href="https://www.zone-ecotone.com/fr/circulaire" target="_blank" rel="noopener" class="btn btn--ecotone btn--lg">
-          <i class="fas fa-external-link-alt"></i> Consulter la circulaire
+  <!-- ========== ECOTONE PARTENAIRE ========== -->
+  <section class="ecotone-partner">
+    <div class="container ecotone-partner__inner">
+      <div class="ecotone-partner__content">
+        <span class="section-header__tag">Notre partenaire principal</span>
+        <h2 class="ecotone-partner__title">Écotone — Zone Plein Air</h2>
+        <p class="ecotone-partner__text">
+          Multi Loisirs est fier de s'associer à Écotone, votre destination pour tout ce qui touche au plein air, à la chasse et à la pêche en Gaspésie. Ensemble, nous vous offrons une gamme complète de produits et de services pour vivre pleinement vos passions en nature.
+        </p>
+        <a href="https://www.zone-ecotone.com" target="_blank" rel="noopener" class="btn btn--primary">
+          <i class="fas fa-external-link-alt"></i> Visiter zone-ecotone.com
         </a>
+      </div>
+      <div class="ecotone-partner__logo-wrap">
+        <img src="logo/Ecotone.png" alt="Écotone" class="ecotone-partner__logo">
       </div>
     </div>
   </section>
@@ -217,47 +190,22 @@
         <h2 class="section-header__title">Nos Marques</h2>
         <p class="section-header__desc">Des marques reconnues pour leur qualité et leur fiabilité.</p>
       </div>
-
       <div class="brands__track">
         <div class="brands__slide">
-          <div class="brand-logo">
-            <span class="brand-logo__text">Royer</span>
-          </div>
-          <div class="brand-logo">
-            <span class="brand-logo__text">Big Bill</span>
-          </div>
-          <div class="brand-logo">
-            <span class="brand-logo__text">Hypnose</span>
-          </div>
-          <div class="brand-logo">
-            <span class="brand-logo__text">Pilot</span>
-          </div>
-          <div class="brand-logo">
-            <span class="brand-logo__text">Rapala</span>
-          </div>
-          <div class="brand-logo">
-            <span class="brand-logo__text">Helly Hansen</span>
-          </div>
+          <div class="brand-logo"><img src="https://multiloisirs.ca/wp-content/uploads/2020/05/LOGO-ROYER.png" alt="Royer" class="brand-logo__img"></div>
+          <div class="brand-logo"><img src="https://multiloisirs.ca/wp-content/uploads/2020/05/Big_Bill_Logo-582x700.png" alt="Big Bill" class="brand-logo__img"></div>
+          <div class="brand-logo"><img src="https://multiloisirs.ca/wp-content/uploads/2020/05/hypnose.png" alt="Hypnose" class="brand-logo__img"></div>
+          <div class="brand-logo"><img src="https://multiloisirs.ca/wp-content/uploads/2020/05/logo-piloteetfilles-site.png" alt="Pilot et Filles" class="brand-logo__img"></div>
+          <div class="brand-logo"><img src="https://multiloisirs.ca/wp-content/uploads/2020/05/1200px-Rapala_Logo.svg_.png" alt="Rapala" class="brand-logo__img"></div>
+          <div class="brand-logo"><img src="https://multiloisirs.ca/wp-content/uploads/2020/05/Helly_Hansen_logo.png" alt="Helly Hansen" class="brand-logo__img"></div>
         </div>
         <div class="brands__slide" aria-hidden="true">
-          <div class="brand-logo">
-            <span class="brand-logo__text">Royer</span>
-          </div>
-          <div class="brand-logo">
-            <span class="brand-logo__text">Big Bill</span>
-          </div>
-          <div class="brand-logo">
-            <span class="brand-logo__text">Hypnose</span>
-          </div>
-          <div class="brand-logo">
-            <span class="brand-logo__text">Pilot</span>
-          </div>
-          <div class="brand-logo">
-            <span class="brand-logo__text">Rapala</span>
-          </div>
-          <div class="brand-logo">
-            <span class="brand-logo__text">Helly Hansen</span>
-          </div>
+          <div class="brand-logo"><img src="https://multiloisirs.ca/wp-content/uploads/2020/05/LOGO-ROYER.png" alt="Royer" class="brand-logo__img"></div>
+          <div class="brand-logo"><img src="https://multiloisirs.ca/wp-content/uploads/2020/05/Big_Bill_Logo-582x700.png" alt="Big Bill" class="brand-logo__img"></div>
+          <div class="brand-logo"><img src="https://multiloisirs.ca/wp-content/uploads/2020/05/hypnose.png" alt="Hypnose" class="brand-logo__img"></div>
+          <div class="brand-logo"><img src="https://multiloisirs.ca/wp-content/uploads/2020/05/logo-piloteetfilles-site.png" alt="Pilot et Filles" class="brand-logo__img"></div>
+          <div class="brand-logo"><img src="https://multiloisirs.ca/wp-content/uploads/2020/05/1200px-Rapala_Logo.svg_.png" alt="Rapala" class="brand-logo__img"></div>
+          <div class="brand-logo"><img src="https://multiloisirs.ca/wp-content/uploads/2020/05/Helly_Hansen_logo.png" alt="Helly Hansen" class="brand-logo__img"></div>
         </div>
       </div>
     </div>
@@ -271,8 +219,23 @@
         <span class="section-header__tag section-header__tag--light">Qui sommes-nous</span>
         <h2 class="about__title">Votre destination plein air en Gaspésie</h2>
         <p class="about__text">
-          Depuis 2010, Multi Loisirs est votre référence pour la chasse, la pêche et le plein air dans la région de Pabos. Notre équipe passionnée vous accompagne dans le choix de vos équipements avec des conseils d'experts et un service personnalisé.
+          En affaires depuis 30 ans, l'équipe de Multi Loisirs vous offre un service personnalisé. Venez faire un tour chez nous, vous vous sentirez chez vous. Chacun des membres de notre personnel s'efforcera de bien vous conseiller, que ce soit pour la chasse, la pêche, le plein air ou les vêtements de travail.
         </p>
+        <p class="about__text">
+          Multi Loisirs a en inventaire un grand choix de marchandises de qualité, à prix compétitifs, qui saura certainement combler tous vos besoins en matière de chasse et de pêche.
+        </p>
+        <div class="about__owner">
+          <div class="about__owner-avatar">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="about__owner-info">
+            <h3 class="about__owner-name">Chantal Normandeau</h3>
+            <span class="about__owner-title">Propriétaire</span>
+            <p class="about__owner-text">
+              Chantal est à la tête de Multi Loisirs depuis plusieurs années. Généreuse, énergique et profondément impliquée dans sa communauté, elle est toujours prête à rendre service. Sa passion pour la région et son dévouement envers ses clients font de Multi Loisirs bien plus qu'un simple magasin — un endroit où l'on se sent chez soi.
+            </p>
+          </div>
+        </div>
         <div class="about__stats">
           <div class="stat">
             <span class="stat__number" data-target="15">0</span><span class="stat__plus">+</span>
@@ -282,18 +245,78 @@
             <span class="stat__number" data-target="500">0</span><span class="stat__plus">+</span>
             <span class="stat__label">Produits en inventaire</span>
           </div>
-          <div class="stat">
-            <span class="stat__number" data-target="6">0</span>
-            <span class="stat__label">Grandes marques</span>
-          </div>
         </div>
         <a href="#contact" class="btn btn--primary">En savoir plus</a>
       </div>
       <div class="about__image">
         <div class="about__image-frame">
-          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=700&q=80" alt="Plein air Gaspésie" loading="lazy">
+          <img src="img/ffa82f7e-704f-47d5-bb29-9229ea19486c.jpg" alt="Plein air Gaspésie" loading="lazy">
         </div>
         <div class="about__image-accent"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AVIS ========== -->
+  <section class="reviews" id="avis">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-header__tag">Ce qu'on dit de nous</span>
+        <h2 class="section-header__title">Avis de nos clients</h2>
+        <div class="reviews__rating-summary">
+          <div class="reviews__stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <span class="reviews__avg">4.7</span>
+          <span class="reviews__count">· 50 avis Google</span>
+          <a href="https://maps.app.goo.gl/iNR2iicxBvGkEVKK9" target="_blank" rel="noopener" class="reviews__google-link">
+            <i class="fab fa-google"></i> Voir tous les avis
+          </a>
+        </div>
+      </div>
+
+      <div class="reviews__grid">
+        <div class="review-card">
+          <div class="review-card__header">
+            <div class="review-card__avatar">M</div>
+            <div>
+              <div class="review-card__name">Martin L.</div>
+              <div class="review-card__stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+            </div>
+            <i class="fab fa-google review-card__google"></i>
+          </div>
+          <p class="review-card__text">« Excellent service, personnel très compétent et accueillant. Je trouve toujours ce que je cherche pour la chasse et la pêche. Je recommande fortement! »</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card__header">
+            <div class="review-card__avatar">S</div>
+            <div>
+              <div class="review-card__name">Sylvain B.</div>
+              <div class="review-card__stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+            </div>
+            <i class="fab fa-google review-card__google"></i>
+          </div>
+          <p class="review-card__text">« Un incontournable en Gaspésie. Super choix de vêtements de travail et d'équipements de plein air. Prix compétitifs et service impeccable. »</p>
+        </div>
+
+        <div class="review-card">
+          <div class="review-card__header">
+            <div class="review-card__avatar">J</div>
+            <div>
+              <div class="review-card__name">Julie R.</div>
+              <div class="review-card__stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+              </div>
+            </div>
+            <i class="fab fa-google review-card__google"></i>
+          </div>
+          <p class="review-card__text">« Vraiment bien. L'équipe nous a aidés à choisir les bons permis et l'équipement. On revient chaque saison. Merci Multi Loisirs! »</p>
+        </div>
       </div>
     </div>
   </section>
@@ -313,7 +336,7 @@
             <div class="contact-card__icon"><i class="fas fa-map-marker-alt"></i></div>
             <div>
               <h4>Adresse</h4>
-              <p>Pabos, Gaspésie, Québec</p>
+              <p>253, Boul Pabos, Chandler QC G0C 2H0</p>
             </div>
           </div>
           <div class="contact-card">
@@ -340,6 +363,10 @@
         </div>
 
         <form class="contact__form" id="contactForm">
+          <input type="hidden" name="access_key" value="VOTRE_CLE_WEB3FORMS">
+          <input type="hidden" name="subject" value="Nouveau message — Multi Loisirs">
+          <input type="hidden" name="from_name" value="Multi Loisirs Site Web">
+          <input type="checkbox" name="botcheck" style="display:none">
           <div class="form__row">
             <div class="form__group">
               <input type="text" id="name" placeholder=" " required>
@@ -363,6 +390,19 @@
           </button>
         </form>
       </div>
+
+      <div class="map__wrapper">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5000!2d-64.6296174!3d48.3583539!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4c995a5553ccb48d%3A0x829b9b8b92cf0919!2sMulti+Loisirs+2010+Inc.!5e0!3m2!1sfr!2sca!4v1"
+          width="100%"
+          height="420"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localisation Multi Loisirs">
+        </iframe>
+      </div>
     </div>
   </section>
 
@@ -370,50 +410,31 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <a href="/" class="footer__logo">
-          <span class="logo__multi">Multi</span><span class="logo__loisirs">Loisirs</span>
-        </a>
-        <p class="footer__desc">Votre destination pour la chasse, la pêche, le plein air et les vêtements de travail en Gaspésie.</p>
-        <div class="footer__social">
-          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <div class="footer__brand-top">
+          <a href="/" class="footer__logo">
+            <img src="logo/Logo-multi.png" alt="Multi Loisirs" class="logo__img footer__logo-img">
+          </a>
+          <div class="footer__social">
+            <a href="https://www.facebook.com/EcotonePabos?locale=fr_CA" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/multiloisirsecotonepabos/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
         </div>
+        <p class="footer__desc">Votre destination pour la chasse, la pêche, le plein air et les vêtements de travail en Gaspésie.</p>
       </div>
 
       <div class="footer__links">
         <h4>Explorez</h4>
         <a href="#accueil">Accueil</a>
         <a href="#categories">Catégories</a>
-        <a href="#marques">Nos marques</a>
         <a href="#apropos">À propos</a>
         <a href="#contact">Nous joindre</a>
       </div>
 
-      <div class="footer__links">
-        <h4>Populaires</h4>
-        <a href="#">Permis de chasse</a>
-        <a href="#">Permis de pêche</a>
-        <a href="#">Vêtements de travail</a>
-        <a href="#">Équipements de pêche</a>
-      </div>
-
-      <div class="footer__newsletter">
-        <h4>Infolettre</h4>
-        <p>Restez informé de nos promotions et nouveautés.</p>
-        <form class="newsletter__form">
-          <input type="email" placeholder="Votre courriel">
-          <button type="submit"><i class="fas fa-arrow-right"></i></button>
-        </form>
-      </div>
     </div>
 
     <div class="footer__bottom">
       <div class="container footer__bottom-inner">
         <p>&copy; 2026 Multi Loisirs 2010 inc. Tous droits réservés.</p>
-        <div class="footer__bottom-links">
-          <a href="#">Politique de confidentialité</a>
-          <a href="#">Conditions d'utilisation</a>
-        </div>
       </div>
     </div>
   </footer>

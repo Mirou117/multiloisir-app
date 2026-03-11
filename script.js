@@ -5,12 +5,9 @@
 document.addEventListener('DOMContentLoaded', () => {
   // ---- Header scroll effect ----
   const header = document.getElementById('header');
-  let lastScroll = 0;
 
   window.addEventListener('scroll', () => {
-    const currentScroll = window.scrollY;
-    header.classList.toggle('scrolled', currentScroll > 20);
-    lastScroll = currentScroll;
+    header.classList.toggle('scrolled', window.scrollY > 20);
   });
 
   // ---- Mobile menu ----
@@ -59,13 +56,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const revealElements = document.querySelectorAll(
     '.section-header, .category-card, .contact-card, .ecotone__logo-showcase, ' +
     '.ecotone__content, .about__content, .about__image, .contact__form, ' +
-    '.brand-logo, .footer__brand, .footer__links, .footer__newsletter'
+    '.brand-logo, .footer__brand, .footer__links, .footer__newsletter, ' +
+    '.vetements__banner, .vetements__item, .vetements__cta-strip, .map__wrapper, ' +
+    '.review-card'
   );
 
   revealElements.forEach(el => el.classList.add('reveal'));
 
   const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
         // Stagger animation for grid items
         const siblings = entry.target.parentElement.querySelectorAll('.reveal');
@@ -144,20 +143,51 @@ document.addEventListener('DOMContentLoaded', () => {
     document.head.appendChild(style);
   }
 
-  // ---- Contact form ----
+  // ---- Contact form (Web3Forms) ----
   const form = document.getElementById('contactForm');
   if (form) {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = form.querySelector('button[type="submit"]');
       const originalHTML = btn.innerHTML;
-      btn.innerHTML = '<i class="fas fa-check"></i> Message envoyé!';
-      btn.style.background = '#4CAF50';
-      setTimeout(() => {
-        btn.innerHTML = originalHTML;
-        btn.style.background = '';
-        form.reset();
-      }, 3000);
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+
+      try {
+        const data = new FormData(form);
+        // Ajouter les champs nommés pour Web3Forms
+        data.set('name', document.getElementById('name').value);
+        data.set('email', document.getElementById('email').value);
+        data.set('message', document.getElementById('message').value);
+
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: data
+        });
+        const json = await res.json();
+
+        if (json.success) {
+          btn.innerHTML = '<i class="fas fa-check"></i> Message envoyé!';
+          btn.style.background = '#4CAF50';
+          form.reset();
+          setTimeout(() => {
+            btn.innerHTML = originalHTML;
+            btn.style.background = '';
+            btn.disabled = false;
+          }, 4000);
+        } else {
+          throw new Error(json.message || 'Erreur inconnue');
+        }
+      } catch (err) {
+        btn.innerHTML = '<i class="fas fa-times"></i> Erreur — réessayez';
+        btn.style.background = '#e53e3e';
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.style.background = '';
+          btn.disabled = false;
+        }, 4000);
+      }
     });
   }
 
