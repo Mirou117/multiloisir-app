@@ -1,0 +1,174 @@
+/* ============================================================
+   MULTI LOISIRS — Interactivity
+   ============================================================ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  // ---- Header scroll effect ----
+  const header = document.getElementById('header');
+  let lastScroll = 0;
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY;
+    header.classList.toggle('scrolled', currentScroll > 20);
+    lastScroll = currentScroll;
+  });
+
+  // ---- Mobile menu ----
+  const burger = document.getElementById('burgerBtn');
+  const nav = document.getElementById('mainNav');
+
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('active');
+    nav.classList.toggle('open');
+    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+  });
+
+  // Close menu on link click
+  nav.querySelectorAll('.nav__link').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.classList.remove('active');
+      nav.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ---- Active nav link on scroll ----
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav__link');
+
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY + 100;
+
+    sections.forEach(section => {
+      const top = section.offsetTop;
+      const height = section.offsetHeight;
+      const id = section.getAttribute('id');
+
+      if (scrollY >= top && scrollY < top + height) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  });
+
+  // ---- Scroll reveal animations ----
+  const revealElements = document.querySelectorAll(
+    '.section-header, .category-card, .contact-card, .ecotone__logo-showcase, ' +
+    '.ecotone__content, .about__content, .about__image, .contact__form, ' +
+    '.brand-logo, .footer__brand, .footer__links, .footer__newsletter'
+  );
+
+  revealElements.forEach(el => el.classList.add('reveal'));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // Stagger animation for grid items
+        const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+        const index = Array.from(siblings).indexOf(entry.target);
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, index * 100);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // ---- Animated counters ----
+  const counters = document.querySelectorAll('.stat__number');
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const target = parseInt(entry.target.getAttribute('data-target'));
+        animateCounter(entry.target, target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(counter => counterObserver.observe(counter));
+
+  function animateCounter(el, target) {
+    const duration = 2000;
+    const step = target / (duration / 16);
+    let current = 0;
+
+    const update = () => {
+      current += step;
+      if (current >= target) {
+        el.textContent = target;
+        return;
+      }
+      el.textContent = Math.floor(current);
+      requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+
+  // ---- Hero particles ----
+  const particlesContainer = document.getElementById('particles');
+  if (particlesContainer) {
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.style.cssText = `
+        position: absolute;
+        width: ${Math.random() * 4 + 1}px;
+        height: ${Math.random() * 4 + 1}px;
+        background: rgba(178, 210, 93, ${Math.random() * 0.3 + 0.05});
+        border-radius: 50%;
+        left: ${Math.random() * 100}%;
+        top: ${Math.random() * 100}%;
+        animation: float ${Math.random() * 8 + 6}s ease-in-out infinite;
+        animation-delay: ${Math.random() * 4}s;
+      `;
+      particlesContainer.appendChild(particle);
+    }
+
+    // Add float keyframes
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes float {
+        0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+        25% { transform: translate(${Math.random() * 40 - 20}px, -30px) scale(1.2); opacity: 0.6; }
+        50% { transform: translate(${Math.random() * 60 - 30}px, -60px) scale(0.8); opacity: 0.4; }
+        75% { transform: translate(${Math.random() * 40 - 20}px, -30px) scale(1.1); opacity: 0.5; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  // ---- Contact form ----
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check"></i> Message envoyé!';
+      btn.style.background = '#4CAF50';
+      setTimeout(() => {
+        btn.innerHTML = originalHTML;
+        btn.style.background = '';
+        form.reset();
+      }, 3000);
+    });
+  }
+
+  // ---- Smooth scroll for anchor links ----
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(anchor.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+});
